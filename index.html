@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guess the Number — DOM Workshop</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" role="application" aria-label="Guess the Number game">
+      <header>
+        <div>
+          <h1>ทายตัวเลขปริศนา</h1>
+          <div class="range">
+            ระหว่าง <strong>1</strong> - <strong>20</strong>
+          </div>
+        </div>
+        <div
+          class="number-badge"
+          aria-live="polite"
+          aria-atomic="true"
+          id="reveal"
+        >
+          ?
+        </div>
+      </header>
+
+      <section class="grid">
+        <section class="card">
+          <div class="controls">
+            <div>
+              <label for="guess">ใส่ตัวเลขของคุณ</label>
+              <div class="row">
+                <input
+                  id="guess"
+                  type="number"
+                  min="1"
+                  max="20"
+                  placeholder="1-20"
+                />
+                <button id="btn-check" class="primary">ตรวจคำตอบ</button>
+              </div>
+            </div>
+            <div class="row">
+              <button id="btn-again" class="ghost">เริ่มใหม่</button>
+              <button
+                id="btn-hint"
+                class="ghost"
+                title="ลดคะแนน 2 แต้มเพื่อรับคำใบ้"
+              >
+                ขอคำใบ้ (-2)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <p class="message" id="message">
+            เริ่มเกมเลย! พิมพ์เลขแล้วกด <strong>ตรวจคำตอบ</strong> หรือกด
+            <kbd>Enter</kbd>.
+          </p>
+          <div class="stats" style="margin-top: 12px">
+            <div class="stat">
+              <div class="label">คะแนน</div>
+              <div class="value" id="score">20</div>
+            </div>
+            <div class="stat">
+              <div class="label">สถิติสูงสุด</div>
+              <div class="value" id="highscore">0</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <span>ช็อตคัต: </span>
+        <kbd>Enter</kbd> ตรวจคำตอบ • <kbd>Esc</kbd> เริ่มใหม่
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
